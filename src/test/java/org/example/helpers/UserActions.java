@@ -4,6 +4,8 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.example.pojo.User;
 
+import java.util.Random;
+
 import static io.restassured.RestAssured.given;
 
 public class UserActions {
@@ -22,12 +24,11 @@ public class UserActions {
 
     @Step("Авторизация пользователя")
     public Response loginUser(User user) {
-        Response response = given()
+        return given()
                 .header("Content-type", "application/json")
                 .body(user)
                 .when()
                 .post(endpointLoginUser);
-        return response;
     }
 
     @Step("Удалить пользователя")
@@ -48,4 +49,45 @@ public class UserActions {
             }
         }
     }
+
+    @Step("Изменение емейл пользователя")
+    public Response editUserEmail(User user, String accessToken, String newEmail) {
+        String editData = "{ \"email\": \"" + newEmail + "\" }";
+        Response response = editUser(user, accessToken, editData);
+        if (response.getStatusCode() == 200) {
+            user.setEmail(newEmail);
+        }
+        return response;
+    }
+
+    @Step("Изменение имени пользователя")
+    public Response editUserName(User user, String accessToken, String newName) {
+        String editData = "{ \"name\": \"" + newName + "\" }";
+        Response response = editUser(user, accessToken, editData);
+        if (response.getStatusCode() == 200) {
+            user.setName(newName);
+        }
+        return response;
+    }
+
+    @Step("Изменение пароля пользователя")
+    public Response editUserPassword(User user, String accessToken, String newPassword) {
+        String editData = "{ \"password\": \"" + newPassword + "\" }";
+        Response response = editUser(user, accessToken, editData);
+        if (response.getStatusCode() == 200) {
+            user.setPassword(newPassword);
+        }
+        return response;
+    }
+
+    public Response editUser(User user, String accessToken, String data) {
+        return given()
+                .header("Content-type", "application/json")
+                .header("Authorization", accessToken)
+                .body(data)
+                .when()
+                .patch(endpointUserData);
+    }
+
+
 }
