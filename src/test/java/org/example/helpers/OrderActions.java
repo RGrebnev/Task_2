@@ -27,4 +27,13 @@ public class OrderActions {
                 .when()
                 .post(endpointOrders);
     }
+
+    @Step("Получение заказов")
+    public Response getOrders(String accessToken) {
+        return given()
+                .header("Content-type", "application/json")
+                .header("Authorization", accessToken)
+                .when()
+                .get(endpointOrders);
+    }
 }
