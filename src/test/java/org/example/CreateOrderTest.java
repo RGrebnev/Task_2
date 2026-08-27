@@ -21,10 +21,10 @@ import static org.hamcrest.Matchers.notNullValue;
 
 @Feature("Создание заказ")
 public class CreateOrderTest {
-    User user;
-    Order order;
     private final UserActions userActions = new UserActions();
     private final OrderActions orderActions = new OrderActions();
+    User user;
+    Order order;
     String ingredient = "61c0c5a71d1f82001bdaaa6d";
     String ingredientWrong = "61c0c5a71d1f82001bdaaa62";
 

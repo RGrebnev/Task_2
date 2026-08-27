@@ -16,8 +16,8 @@ import static org.hamcrest.Matchers.equalTo;
 
 @Feature("Создание пользователя")
 public class CreateUserTest {
-    User user;
     private final UserActions userActions = new UserActions();
+    User user;
 
 
     @BeforeEach

@@ -19,10 +19,10 @@ import static org.hamcrest.Matchers.notNullValue;
 
 @Feature("Получение заказов конкретного пользователя")
 public class GetOrdersTest {
-    User user;
-    Order order;
     private final UserActions userActions = new UserActions();
     private final OrderActions orderActions = new OrderActions();
+    User user;
+    Order order;
 
     @BeforeEach
     public void setUp() {

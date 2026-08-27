@@ -16,8 +16,8 @@ import static org.hamcrest.Matchers.equalTo;
 
 @Feature("Логин пользователя")
 public class LoginUserTest {
-    User user;
     private final UserActions userActions = new UserActions();
+    User user;
 
     @BeforeEach
     public void setUp() {
@@ -53,7 +53,7 @@ public class LoginUserTest {
         response.then()
                 .statusCode(401)
                 .body("success", equalTo(false))
-                .body("message", equalTo("email or password are incorrect"));;
+                .body("message", equalTo("email or password are incorrect"));
     }
 
     @Test
@@ -66,7 +66,7 @@ public class LoginUserTest {
         response.then()
                 .statusCode(401)
                 .body("success", equalTo(false))
-                .body("message", equalTo("email or password are incorrect"));;
+                .body("message", equalTo("email or password are incorrect"));
     }
 
     @Test
@@ -79,6 +79,6 @@ public class LoginUserTest {
         response.then()
                 .statusCode(401)
                 .body("success", equalTo(false))
-                .body("message", equalTo("email or password are incorrect"));;
+                .body("message", equalTo("email or password are incorrect"));
     }
 }

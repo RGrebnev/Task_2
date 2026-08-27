@@ -16,8 +16,8 @@ import static org.hamcrest.Matchers.equalTo;
 
 @Feature("Изменение данных пользователя")
 public class EditUserTest {
-    User user;
     private final UserActions userActions = new UserActions();
+    User user;
 
     @BeforeEach
     public void setUp() {
