@@ -1,5 +1,6 @@
 package org.example;
 
+import io.qameta.allure.Feature;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.example.helpers.UserActions;
@@ -13,6 +14,7 @@ import java.util.Random;
 
 import static org.hamcrest.Matchers.equalTo;
 
+@Feature("Изменение данных пользователя")
 public class EditUserTest {
     User user;
     private final UserActions userActions = new UserActions();

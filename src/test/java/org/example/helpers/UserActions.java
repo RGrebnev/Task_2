@@ -4,8 +4,6 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.example.pojo.User;
 
-import java.util.Random;
-
 import static io.restassured.RestAssured.given;
 
 public class UserActions {
